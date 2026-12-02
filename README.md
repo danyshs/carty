@@ -109,5 +109,9 @@ Developed with AI-assisted tooling; the design, decisions and review are mine.
 
 ## License
 
-All rights reserved. The code is public for review only; no license to use, copy or
-modify it is granted.
+Copyright (c) 2026 Danysh Soomro. Licensed under the **GNU GPL v3.0 or later**
+(SPDX: `GPL-3.0-or-later`) — see [LICENSE](LICENSE).
+
+That means you can use, study, modify and share Carty freely under those terms.
+The GPL is copyleft: it does not allow folding this code into a closed-source
+product. For a commercial license, [contact me](https://github.com/danyshs).
