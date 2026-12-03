@@ -1,0 +1,43 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # the lint gate is written for macOS's bash 3.2, and clang-tidy comes
+    # from brew's llvm at the exact path lint.sh falls back to
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: "3.50.0"
+          channel: stable
+          cache: true
+      - name: Install native tools
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: brew install llvm
+      - name: Native bridge
+        run: |
+          cmake -S native -B native/build
+          cmake --build native/build
+      - name: Lint
+        run: ./lint.sh
+      - name: Test
+        run: |
+          flutter pub get
+          flutter test
